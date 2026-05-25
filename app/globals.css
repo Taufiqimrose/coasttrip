@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #1C1917;
+  --bg-surface: #272220;
+  --bg-elevated: #342F2B;
+  --bg-card: #2A2522;
+
+  --text-primary: #F5F0EB;
+  --text-secondary: #B8AFA6;
+  --text-muted: #7D756D;
+
+  --accent-gold: #D4A853;
+  --accent-poppy: #E07A5F;
+  --accent-pacific: #5B9BD5;
+  --accent-sage: #8BA888;
+  --accent-redwood: #8B5E4B;
+  --accent-amber: #D49B54;
+
+  --ring-subtle: rgba(212, 168, 83, 0.12);
+  --ring-focus: rgba(212, 168, 83, 0.4);
+}
+
+@theme inline {
+  --color-background: var(--bg-deep);
+  --color-foreground: var(--text-primary);
+  --font-display: var(--font-young-serif);
+  --font-body: var(--font-figtree);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-elevated) transparent;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 3px; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-young-serif), Georgia, serif;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.topo-pattern {
+  background-image:
+    repeating-radial-gradient(circle at 70% 30%, transparent 0, transparent 50px, rgba(212,168,83,0.015) 50px, rgba(212,168,83,0.015) 51px),
+    repeating-radial-gradient(circle at 20% 80%, transparent 0, transparent 70px, rgba(212,168,83,0.01) 70px, rgba(212,168,83,0.01) 71px),
+    repeating-radial-gradient(circle at 85% 75%, transparent 0, transparent 38px, rgba(212,168,83,0.012) 38px, rgba(212,168,83,0.012) 39px);
+}
+
+.warm-glow {
+  box-shadow:
+    0 0 0 1px rgba(212, 168, 83, 0.08),
+    0 4px 24px -4px rgba(212, 168, 83, 0.06),
+    0 12px 48px -8px rgba(0, 0, 0, 0.3);
+}
+
+.warm-glow-hover {
+  box-shadow:
+    0 0 0 1px rgba(212, 168, 83, 0.15),
+    0 8px 32px -4px rgba(212, 168, 83, 0.1),
+    0 16px 64px -8px rgba(0, 0, 0, 0.4);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="time"] {
+  color-scheme: dark;
+}
+
+.mapboxgl-popup-content {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  font-family: var(--font-figtree), system-ui, sans-serif !important;
+  font-size: 13px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important;
+  border: 1px solid rgba(212, 168, 83, 0.1) !important;
+}
+
+.mapboxgl-popup-tip {
+  border-top-color: var(--bg-surface) !important;
+}
+
+.mapboxgl-popup-close-button {
+  color: var(--text-muted) !important;
+  font-size: 16px !important;
+}
